@@ -87,6 +87,12 @@ class ChecarVoz(unittest.TestCase):
         r = self.rodar({}, settings={"voice": {"enabled": True}})
         self.assertTrue(any("idioma do ditado = inglês" in t and n == "ATENÇÃO" for t, n in r.items()))
 
+    def test_idioma_fora_da_lista(self):
+        r = self.rodar({}, settings={"voice": {"enabled": True}, "language": "klingon"})
+        self.assertTrue(any("fora da lista" in t and n == "ATENÇÃO" for t, n in r.items()))
+        r = self.rodar({}, settings={"voice": {"enabled": True}, "language": "pt-BR"})
+        self.assertTrue(any("idioma do ditado: pt-BR" in t for t in r))
+
     def test_mac_nao_pede_sox(self):
         r = self.rodar({}, sistema="Darwin", tem_sox=False)
         self.assertFalse(any("SoX" in t for t in r))

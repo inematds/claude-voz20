@@ -56,7 +56,7 @@ Para a conversa por voz: abra o Claude Code no app desktop ou em claude.ai/code 
 | 4 | Conversar por voz | botão **Talk to Claude** (desktop/web) | 🧠 você |
 | 5 | Usar os pedidos prontos | `kit/pedidos-falados.md` | 🧠 você |
 | 6 | Aprovar permissões na tela | clique, nunca por voz | 🧠 você |
-| 7 | Rodar os testes do kit (15) | `python3 -m unittest discover -s tests -v` | ⚙️ script |
+| 7 | Rodar os testes do kit (16) | `python3 -m unittest discover -s tests -v` | ⚙️ script |
 
 ## Fontes oficiais
 

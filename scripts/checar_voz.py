@@ -23,6 +23,17 @@ import sys
 from pathlib import Path
 
 
+IDIOMAS = {"cs": "czech", "da": "danish", "nl": "dutch", "en": "english", "fr": "french", "de": "german",
+           "el": "greek", "hi": "hindi", "id": "indonesian", "it": "italian", "ja": "japanese", "ko": "korean",
+           "no": "norwegian", "pl": "polish", "pt": "portuguese", "ru": "russian", "es": "spanish",
+           "sv": "swedish", "tr": "turkish", "uk": "ukrainian"}  # lista oficial do ditado (voice-dictation, 16/12/2026)
+
+
+def idioma_valido(v: str) -> bool:
+    v = str(v).strip().lower()
+    return v in IDIOMAS or v in IDIOMAS.values() or v.split("-")[0] in IDIOMAS
+
+
 def versao_claude():
     exe = shutil.which("claude")
     if not exe:
@@ -72,6 +83,8 @@ def checar(settings: Path, env=None, sistema=None, which=shutil.which, versao=ve
     if not idioma or str(idioma).lower() in ("en", "english"):
         itens.append(("ATENÇÃO", "idioma do ditado = inglês (chave \"language\" vazia): para ditar em português, "
                                  "rode scripts/ativar_ditado.py ou ponha \"language\": \"portuguese\" em /config"))
+    elif not idioma_valido(idioma):
+        itens.append(("ATENÇÃO", f"idioma {idioma!r} fora da lista do ditado: o /voice volta para inglês; use \"portuguese\" ou \"pt\""))
     else:
         itens.append(("OK", f"idioma do ditado: {idioma}"))
     if isinstance(voz, dict) and voz.get("enabled"):

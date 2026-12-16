@@ -16,7 +16,7 @@ claude-voz20/
 ├── scripts/
 │   ├── checar_voz.py         # só lê: Claude Code, login, SSH, idioma, settings
 │   └── ativar_ditado.py      # liga/desliga "voice" no settings.json, com backup
-├── tests/test_kit.py         # 15 testes, só biblioteca padrão
+├── tests/test_kit.py         # 16 testes, só biblioteca padrão
 └── guia/                     # página PT/EN/ES (GitHub Pages)
 ```
 
@@ -50,7 +50,7 @@ para dar para testar. Escreva tests/test_kit.py com unittest cobrindo cada caso.
 ## 4. Testar
 
 ```bash
-python3 -m unittest discover -s tests -v     # 15 testes
+python3 -m unittest discover -s tests -v     # 16 testes
 python3 scripts/checar_voz.py                 # diagnóstico real da máquina
 python3 scripts/ativar_ditado.py --simular    # mostra o que mudaria
 ```

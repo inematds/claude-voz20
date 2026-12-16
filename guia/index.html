@@ -335,7 +335,7 @@
 <ul class="fatos">
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit grátis: pedidos prontos, regras de segurança e dois programas simples que só precisam do Python 3 (o pedido pronto confere isso para você).</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Conversa por voz em beta nos planos Pro, Max, Ultra e Team, no app desktop e na web.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Conferido na documentação oficial da Anthropic em 16/12/2026; 15 de 15 testes do kit passando.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Conferido na documentação oficial da Anthropic em 16/12/2026; 16 de 16 testes do kit passando.</span></li>
 </ul>
 </div>
 <figure class="f1"><img alt="O botão Talk to Claude na caixa de pedido do Claude Code, no anúncio oficial" height="733" src="assets/hero.jpg" width="1100"/></figure>
@@ -446,7 +446,7 @@
 <p class="num">Jeito 2</p>
 <h3>/voice (ditado no terminal)</h3>
 <p class="bom">Para parar de digitar pedidos longos no terminal.</p>
-<p>No Claude Code do terminal não há conversa: há ditado. Você liga com o comando /voice, segura a barra de espaço, fala e solta; o que você disse vira texto no pedido. Pela documentação, a transcrição não gasta mensagens nem tokens (as unidades que medem o uso do plano). Precisa de login pela conta claude.ai e de microfone no próprio computador. Detalhe que pega muita gente: o ditado entende o idioma da configuração "language" do Claude Code; vazia, ele espera inglês. O programa do kit põe português. Também funciona na extensão do VS Code.</p>
+<p>No Claude Code do terminal não há conversa: há ditado. Você liga com o comando /voice, segura a barra de espaço, fala e solta; o que você disse vira texto no pedido. Pela documentação, a transcrição não gasta mensagens nem tokens (as unidades que medem o uso do plano). Precisa de login pela conta claude.ai e de microfone no próprio computador. Detalhe que pega muita gente: o ditado entende o idioma da configuração "language" do Claude Code; vazia, ele espera inglês. O programa do kit põe português; a mesma configuração faz o Claude também responder por escrito em português. Também funciona na extensão do VS Code.</p>
 <p class="analogia">Como no dia a dia: o ditado do teclado do celular, só que dentro do Claude Code.</p>
 <ul class="chips"><li>terminal</li><li>vira texto</li><li>não gasta tokens</li></ul>
 </div>
@@ -572,7 +572,7 @@
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
 </div>
-<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/claude-voz20 (o README, a pasta kit e a pasta scripts). Me explique em linguagem simples as três vozes do Claude Code (Talk to Claude, /voice e a voz do chat) e qual delas eu posso usar no meu caso. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o kit numa pasta minha, rode os testes e o scripts/checar_voz.py e me diga o que falta no meu computador. Se eu quiser o ditado no terminal, rode o scripts/ativar_ditado.py primeiro com --simular, me mostre o que muda e só grave depois do meu sim. No fim, escolha 5 pedidos do kit/pedidos-falados.md que combinam com o que eu faço e me ensine a falar o primeiro.</pre>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/claude-voz20 (o README, a pasta kit e a pasta scripts). Me explique em linguagem simples as três vozes do Claude Code (Talk to Claude, /voice e a voz do chat) e qual delas eu posso usar no meu caso. Confira se eu tenho o Python 3. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o kit numa pasta minha, rode os testes e o scripts/checar_voz.py e me diga o que falta no meu computador. Se eu quiser o ditado no terminal, rode o scripts/ativar_ditado.py primeiro com --simular, me mostre o que muda e só grave depois do meu sim. No fim, escolha 5 pedidos do kit/pedidos-falados.md que combinam com o que eu faço e me ensine a falar o primeiro.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
@@ -591,7 +591,7 @@
 <div class="numero"><b>15/12/2026</b><span>data do anúncio oficial "Voice conversations in Claude Code", em beta, no desktop e na web.</span></div>
 <div class="numero"><b>4 planos</b><span>Pro, Max, Ultra e Team têm a conversa por voz, segundo o mesmo anúncio.</span></div>
 <div class="numero"><b>0 token</b><span>é o que o ditado /voice gasta: pela documentação, a transcrição não conta no uso do plano.</span></div>
-<div class="numero"><b>15 de 15</b><span>testes automáticos do kit passando em 16/12/2026: ligar, desligar e simular o ditado, idioma em português, arquivo quebrado, e o verificador por SSH, com Bedrock, com chave de API e com o idioma vazio.</span></div>
+<div class="numero"><b>16 de 16</b><span>testes automáticos do kit passando em 16/12/2026: ligar, desligar e simular o ditado, idioma em português, arquivo quebrado, e o verificador por SSH, com Bedrock, com chave de API, com o idioma vazio e com idioma fora da lista.</span></div>
 </div>
 <p class="sub" style="font-size:.93rem">Fontes (em inglês): <a href="https://claude.com/changelog/voice-conversations-in-claude-code" target="_blank" rel="noopener">anúncio de 15/12/2026</a>, <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener">Claude Code desktop</a>, <a href="https://code.claude.com/docs/en/voice-dictation" target="_blank" rel="noopener">ditado por voz</a> e <a href="https://support.claude.com/en/articles/11101966-use-voice-mode" target="_blank" rel="noopener">voz do chat</a>. Testes: pasta tests do kit.</p>
 </div></section>
@@ -603,7 +603,7 @@
 <details><summary>Preciso programar?</summary><p>Não para conversar: é clicar em Talk to Claude e falar. Os pedidos prontos funcionam para qualquer trabalho no Claude Code, não só código. O pedido acima faz a IA conferir e ligar o resto para você.</p></details>
 <details><summary>Não vejo o botão Talk to Claude. E agora?</summary><p>A liberação é aos poucos e só nos planos Pro, Max, Ultra e Team. Atualize o app desktop e confira na aba Code ou em claude.ai/code. Enquanto isso, o ditado /voice no terminal já funciona.</p></details>
 <details><summary>Custa alguma coisa?</summary><p>O kit é grátis e aberto. A conversa vem com o seu plano do Claude; a Anthropic não publicou um limite à parte para ela. O ditado no terminal não gasta mensagens nem tokens, pela documentação.</p></details>
-<details><summary>Ele entende português?</summary><p>No ditado do terminal, sim: o português está na lista oficial, mas só se a configuração "language" estiver em português (vazia, ele espera inglês; o programa do kit resolve isso). Na voz do chat, idiomas além do inglês estão em beta. Para a conversa do Claude Code, a documentação ainda não lista os idiomas.</p></details>
+<details><summary>Ele entende português?</summary><p>No ditado do terminal, sim: o português está na lista oficial, mas só se a configuração "language" estiver em português (vazia, ele espera inglês; o programa do kit resolve isso, e aí o Claude também passa a responder por escrito em português). Na voz do chat, idiomas além do inglês estão em beta. Para a conversa do Claude Code, a documentação ainda não lista os idiomas.</p></details>
 <details><summary>Meu áudio fica guardado?</summary><p>Na voz do chat, por padrão o áudio é apagado e só o texto fica no histórico. No ditado do terminal, o áudio vai para a Anthropic para virar texto. Para a conversa do Claude Code, a documentação ainda não detalha. Não fale senha nem dado de cliente em voz alta.</p></details>
 <details><summary>Dá para usar com o Codex?</summary><p>Não: este kit é para o Claude Code. Os pedidos falados, porém, servem de roteiro para qualquer assistente que aceite voz.</p></details>
 </div>

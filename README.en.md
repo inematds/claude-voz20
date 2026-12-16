@@ -53,7 +53,7 @@ To start a voice conversation, open Claude Code in the desktop app or at claude.
 | 4 | Start a voice conversation | **Talk to Claude** button (desktop/web) | 🧠 you |
 | 5 | Use the ready-to-use prompts | `kit/pedidos-falados.md` | 🧠 you |
 | 6 | Approve permissions on screen | Click to approve. Never approve by voice. | 🧠 you |
-| 7 | Run the kit’s tests (15) | `python3 -m unittest discover -s tests -v` | ⚙️ script |
+| 7 | Run the kit’s tests (16) | `python3 -m unittest discover -s tests -v` | ⚙️ script |
 
 ## Official sources
 

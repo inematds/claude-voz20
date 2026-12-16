@@ -62,7 +62,7 @@ Para conversar por voz, abre Claude Code en la aplicación de escritorio o en cl
 | 4 | Conversar por voz | botón **Talk to Claude** (escritorio/web) | 🧠 tú |
 | 5 | Usar las peticiones listas para dictar | `kit/pedidos-falados.md` (en portugués) | 🧠 tú |
 | 6 | Aprobar permisos en pantalla | haz clic, nunca por voz | 🧠 tú |
-| 7 | Ejecutar las pruebas del kit (15) | `python3 -m unittest discover -s tests -v` | ⚙️ script |
+| 7 | Ejecutar las pruebas del kit (16) | `python3 -m unittest discover -s tests -v` | ⚙️ script |
 
 ## Fuentes oficiales
 

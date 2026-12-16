@@ -41,9 +41,9 @@ Para empezar, pega en tu IA la petición de la sección «En la práctica» de l
 
 ```bash
 git clone https://github.com/inematds/claude-voz20 && cd claude-voz20
-python3 scripts/checar_voz.py            # o que falta nesta máquina
-python3 scripts/ativar_ditado.py --simular   # mostra o que mudaria
-python3 scripts/ativar_ditado.py         # liga o ditado (segurar Espaço para falar)
+python3 scripts/checar_voz.py            # lo que le falta a esta máquina
+python3 scripts/ativar_ditado.py --simular   # muestra lo que cambiaría
+python3 scripts/ativar_ditado.py         # activa el dictado (mantén Espacio para hablar)
 ```
 
 Solo necesitas Python 3. El script `ativar_ditado.py` también configura el idioma del dictado en portugués con

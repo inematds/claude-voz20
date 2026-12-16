@@ -34,9 +34,9 @@ To get started, paste the prompt from the guide’s “In Practice” section in
 
 ```bash
 git clone https://github.com/inematds/claude-voz20 && cd claude-voz20
-python3 scripts/checar_voz.py            # o que falta nesta máquina
-python3 scripts/ativar_ditado.py --simular   # mostra o que mudaria
-python3 scripts/ativar_ditado.py         # liga o ditado (segurar Espaço para falar)
+python3 scripts/checar_voz.py            # what this machine is missing
+python3 scripts/ativar_ditado.py --simular   # shows what would change
+python3 scripts/ativar_ditado.py         # turns on dictation (hold Space to talk)
 ```
 
 You only need Python 3. The `ativar_ditado.py` script also sets the dictation language to Portuguese (`"language": "portuguese"`). An empty value defaults to English. The same setting changes the language of Claude’s replies. On Linux, you only need SoX if `/voice` asks for it.

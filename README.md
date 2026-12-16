@@ -31,8 +31,8 @@ Para começar, cole na sua IA o pedido da seção "Na prática" do guia.
 | [`kit/qual-voz-usar.md`](kit/qual-voz-usar.md) | Talk to Claude × `/voice` × voz do chat: onde, planos, custo, requisitos |
 | [`kit/pedidos-falados.md`](kit/pedidos-falados.md) | 32 pedidos prontos em português: várias sessões, brainstorm, ensaio, idioma |
 | [`kit/seguranca.md`](kit/seguranca.md) | O que a voz faz e o que continua na tela (permissões) |
-| [`scripts/checar_voz.py`](scripts/checar_voz.py) | Confere o que falta: Claude Code, login, SSH, SoX, ditado ligado |
-| [`scripts/ativar_ditado.py`](scripts/ativar_ditado.py) | Liga o `/voice` no `settings.json` com backup (modo hold ou tap) |
+| [`scripts/checar_voz.py`](scripts/checar_voz.py) | Confere o que falta: Claude Code, login, SSH, idioma do ditado, ditado ligado |
+| [`scripts/ativar_ditado.py`](scripts/ativar_ditado.py) | Liga o `/voice` e o idioma português no `settings.json`, com backup (modo hold ou tap) |
 
 ### Começo rápido
 
@@ -43,7 +43,7 @@ python3 scripts/ativar_ditado.py --simular   # mostra o que mudaria
 python3 scripts/ativar_ditado.py         # liga o ditado (segurar Espaço para falar)
 ```
 
-Sem instalar nada: só Python 3. No Linux, o ditado grava pelo **SoX** (`sudo apt install sox`).
+Precisa só de Python 3. O `ativar_ditado.py` também põe o idioma do ditado em português (`"language": "portuguese"`; vazio = inglês; a mesma chave muda o idioma das respostas do Claude). No Linux, o SoX só é necessário se o `/voice` pedir.
 Para a conversa por voz: abra o Claude Code no app desktop ou em claude.ai/code e clique em **Talk to Claude**.
 
 ## O processo, do início ao fim
@@ -56,7 +56,7 @@ Para a conversa por voz: abra o Claude Code no app desktop ou em claude.ai/code 
 | 4 | Conversar por voz | botão **Talk to Claude** (desktop/web) | 🧠 você |
 | 5 | Usar os pedidos prontos | `kit/pedidos-falados.md` | 🧠 você |
 | 6 | Aprovar permissões na tela | clique, nunca por voz | 🧠 você |
-| 7 | Rodar os testes do kit | `python3 -m unittest discover -s tests -v` | ⚙️ script |
+| 7 | Rodar os testes do kit (15) | `python3 -m unittest discover -s tests -v` | ⚙️ script |
 
 ## Fontes oficiais
 

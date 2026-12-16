@@ -3,8 +3,10 @@
 
 Baseado na doc oficial (dezembro de 2026):
   - Ditado no terminal (/voice): https://code.claude.com/docs/en/voice-dictation
-    precisa de login claude.ai (não funciona com API key, Bedrock, Vertex), microfone local
-    (não funciona em sessão na nuvem nem por SSH) e, no Linux, o SoX.
+    precisa de login claude.ai (não funciona com API key, Bedrock, Vertex) e microfone local
+    (não funciona em sessão na nuvem nem por SSH). O áudio usa um módulo nativo; no Linux, se ele
+    não carregar, o Claude Code usa o arecord (ALSA) ou o rec (SoX) como reserva.
+    O idioma do ditado é a chave "language" do settings; vazia = inglês.
   - Conversa por voz (Talk to Claude): app desktop e web, planos Pro/Max/Ultra/Team, beta.
     https://code.claude.com/docs/en/desktop
 
@@ -54,17 +56,24 @@ def checar(settings: Path, env=None, sistema=None, which=shutil.which, versao=ve
         itens.append(("OK", "sessão local (não é SSH)"))
 
     if sistema == "Linux":
-        if which("rec") or which("sox"):
-            itens.append(("OK", "SoX encontrado (gravação de áudio no Linux)"))
+        if which("arecord") or which("rec") or which("sox"):
+            itens.append(("OK", "gravação de reserva no Linux encontrada (arecord ou SoX)"))
         else:
-            itens.append(("FALTA", "SoX não encontrado: no Linux o /voice grava pelo SoX (ex.: sudo apt install sox)"))
+            itens.append(("INFO", "sem arecord/SoX: normalmente não precisa (o Claude Code grava por um módulo próprio); "
+                                  "se o /voice disser que precisa do SoX, instale com o comando que ele mostrar"))
 
-    voz = None
+    voz, idioma = None, None
     if settings.exists():
         try:
-            voz = (json.loads(settings.read_text(encoding="utf-8") or "{}") or {}).get("voice")
+            d = json.loads(settings.read_text(encoding="utf-8") or "{}") or {}
+            voz, idioma = d.get("voice"), d.get("language")
         except json.JSONDecodeError:
             itens.append(("ATENÇÃO", f"{settings} não é JSON válido"))
+    if not idioma or str(idioma).lower() in ("en", "english"):
+        itens.append(("ATENÇÃO", "idioma do ditado = inglês (chave \"language\" vazia): para ditar em português, "
+                                 "rode scripts/ativar_ditado.py ou ponha \"language\": \"portuguese\" em /config"))
+    else:
+        itens.append(("OK", f"idioma do ditado: {idioma}"))
     if isinstance(voz, dict) and voz.get("enabled"):
         itens.append(("OK", f"ditado ligado no settings.json (modo {voz.get('mode', 'padrão')})"))
     else:

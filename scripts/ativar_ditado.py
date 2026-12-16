@@ -3,6 +3,8 @@
 
 Doc oficial: https://code.claude.com/docs/en/voice-dictation
   config: "voice": {"enabled": true, "mode": "hold" | "tap"}
+  idioma: o ditado usa a chave "language" do settings; vazia = inglês. Português = "portuguese" (ou "pt").
+  Atenção: a mesma chave também muda o idioma das respostas escritas do Claude.
 
 Uso:
   python3 scripts/ativar_ditado.py                 # liga no modo hold (segurar Espaço para falar)
@@ -10,6 +12,11 @@ Uso:
   python3 scripts/ativar_ditado.py --desligar      # enabled = false
   python3 scripts/ativar_ditado.py --simular       # só mostra o que mudaria
   python3 scripts/ativar_ditado.py --arquivo .claude/settings.json   # settings do projeto
+  python3 scripts/ativar_ditado.py --idioma spanish   # outro idioma do ditado
+  python3 scripts/ativar_ditado.py --sem-idioma       # não mexe na chave "language"
+
+Idioma: se "language" estiver vazia, grava "portuguese" (sem isso o ditado sai em inglês).
+Se já houver um idioma, ele é mantido, a não ser que você passe --idioma.
 
 Não instala nada e não chama API. Preserva todas as outras chaves do arquivo.
 """
@@ -23,8 +30,13 @@ from pathlib import Path
 PADRAO = Path.home() / ".claude" / "settings.json"
 
 
-def aplicar(dados: dict, modo: str, ligar: bool) -> dict:
+def aplicar(dados: dict, modo: str, ligar: bool, idioma=None, mexer_idioma=True) -> dict:
     novo = dict(dados)
+    if ligar and mexer_idioma:
+        if idioma:
+            novo["language"] = idioma
+        elif not novo.get("language"):
+            novo["language"] = "portuguese"
     voz = dict(novo.get("voice") or {})
     voz["enabled"] = ligar
     if ligar:
@@ -39,6 +51,8 @@ def main(argv=None) -> int:
     ap.add_argument("--modo", choices=["hold", "tap"], default="hold")
     ap.add_argument("--desligar", action="store_true")
     ap.add_argument("--simular", action="store_true")
+    ap.add_argument("--idioma", help='idioma do ditado (ex.: portuguese, pt, spanish). Padrão: portuguese se estiver vazio')
+    ap.add_argument("--sem-idioma", action="store_true", help='não mexe na chave "language"')
     a = ap.parse_args(argv)
 
     arq = a.arquivo.expanduser()
@@ -55,12 +69,15 @@ def main(argv=None) -> int:
             print(f"erro: {arq} não é um objeto JSON. Nada foi alterado.", file=sys.stderr)
             return 2
 
-    novo = aplicar(dados, a.modo, not a.desligar)
+    novo = aplicar(dados, a.modo, not a.desligar, a.idioma, not a.sem_idioma)
     antes, depois = dados.get("voice"), novo["voice"]
     print(f"arquivo: {arq}")
     print(f"voice antes : {json.dumps(antes, ensure_ascii=False)}")
     print(f"voice depois: {json.dumps(depois, ensure_ascii=False)}")
-    if antes == depois:
+    if dados.get("language") != novo.get("language"):
+        print(f"language: {dados.get('language')!r} -> {novo.get('language')!r} "
+              "(idioma do ditado; também muda o idioma das respostas escritas do Claude)")
+    if antes == depois and dados.get("language") == novo.get("language"):
         print("nada a mudar.")
         return 0
     if a.simular:

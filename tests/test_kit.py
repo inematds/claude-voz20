@@ -22,6 +22,7 @@ class AtivarDitado(unittest.TestCase):
         self.assertEqual(ativar_ditado.main(["--arquivo", str(self.arq)]), 0)
         d = json.loads(self.arq.read_text())
         self.assertEqual(d["voice"], {"enabled": True, "mode": "hold"})
+        self.assertEqual(d["language"], "portuguese")
         self.assertEqual(d["model"], "opus")
         self.assertEqual(d["permissions"], {"allow": ["Bash(ls)"]})
         self.assertEqual(len(list(self.tmp.glob("settings.json.bak-*"))), 1)
@@ -31,6 +32,18 @@ class AtivarDitado(unittest.TestCase):
         self.assertEqual(json.loads(self.arq.read_text())["voice"], {"enabled": True, "mode": "tap"})
         ativar_ditado.main(["--arquivo", str(self.arq), "--desligar"])
         self.assertFalse(json.loads(self.arq.read_text())["voice"]["enabled"])
+
+    def test_idioma_existente_mantido_e_troca(self):
+        self.arq.write_text(json.dumps({"language": "japanese"}))
+        ativar_ditado.main(["--arquivo", str(self.arq)])
+        self.assertEqual(json.loads(self.arq.read_text())["language"], "japanese")
+        ativar_ditado.main(["--arquivo", str(self.arq), "--idioma", "spanish"])
+        self.assertEqual(json.loads(self.arq.read_text())["language"], "spanish")
+
+    def test_sem_idioma(self):
+        self.arq.write_text("{}")
+        ativar_ditado.main(["--arquivo", str(self.arq), "--sem-idioma"])
+        self.assertNotIn("language", json.loads(self.arq.read_text()))
 
     def test_simular_nao_grava(self):
         self.arq.write_text("{}")
@@ -61,13 +74,18 @@ class ChecarVoz(unittest.TestCase):
         return list(r.values())
 
     def test_tudo_ok(self):
-        r = self.rodar({}, settings={"voice": {"enabled": True, "mode": "hold"}})
+        r = self.rodar({}, settings={"voice": {"enabled": True, "mode": "hold"}, "language": "portuguese"})
         self.assertNotIn("FALTA", self.niveis(r))
         self.assertNotIn("ATENÇÃO", self.niveis(r))
 
-    def test_sem_sox_no_linux(self):
-        r = self.rodar({}, tem_sox=False)
-        self.assertTrue(any("SoX não encontrado" in t and n == "FALTA" for t, n in r.items()))
+    def test_sem_sox_no_linux_nao_e_falta(self):
+        r = self.rodar({}, tem_sox=False, settings={"voice": {"enabled": True}, "language": "pt"})
+        self.assertNotIn("FALTA", self.niveis(r))
+        self.assertTrue(any("arecord/SoX" in t and n == "INFO" for t, n in r.items()))
+
+    def test_idioma_vazio_avisa(self):
+        r = self.rodar({}, settings={"voice": {"enabled": True}})
+        self.assertTrue(any("idioma do ditado = inglês" in t and n == "ATENÇÃO" for t, n in r.items()))
 
     def test_mac_nao_pede_sox(self):
         r = self.rodar({}, sistema="Darwin", tem_sox=False)

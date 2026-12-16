@@ -6,16 +6,20 @@ uma pessoa: o Claude responde em voz alta e passa o pedido para a sessão. Troqu
 Lembrete: permissões, aprovação de plano e perguntas de múltipla escolha **continuam na tela**. A voz pede; você
 aprova clicando.
 
+A seção 1 usa o que a documentação oficial descreve no app desktop: o Claude lista as outras sessões da aba Code,
+lê o que cada uma fez, manda recado entre elas, renomeia e arquiva. Isso vale para as sessões que o app roda
+(no seu computador, por SSH ou WSL), não para as da nuvem nem as do terminal.
+
 ## 1. Comandar várias sessões
 
-- "Abre três sessões novas: uma faz `<a página de vendas>`, outra `<o script de importação>` e a terceira `<os testes>`."
-- "Em qual sessão está o trabalho do `<login>`? Me diz em uma frase o que ela já fez."
+- "Lista as minhas outras sessões e me diz em uma frase o que cada uma está fazendo."
+- "Qual sessão mexeu no `<login>`? O que ela já fez?"
+- "O que a sessão da `<API>` concluiu?"
+- "Avisa a sessão de `<pagamentos>` que o formato dos dados mudou."
 - "Manda para a sessão do `<site>`: troca a cor principal para grafite e mantém o resto."
-- "Lista as minhas sessões abertas e me fala quais terminaram."
-- "Pede para a sessão dos testes rodar tudo de novo e me avisa só se falhar."
+- "Pede para a sessão dos testes rodar tudo de novo e me avisar se falhar."
+- "Renomeia esta sessão para `<checkout novo>`."
 - "Arquiva as sessões que já terminaram."
-- "Fica quieto agora; só me dá atualização quando eu pedir."
-- "Para tudo na sessão `<nome>` e me explica onde ela parou."
 
 ## 2. Falar sem parar o que você está fazendo
 
@@ -53,4 +57,5 @@ aprova clicando.
 - "Fala mais devagar e repete a frase difícil."
 - "No fim, me dá a lista das palavras que eu errei."
 
-Dica: nas configurações de voz dá para escolher o idioma falado, o estilo da voz e a velocidade.
+Dica: para o **ditado no terminal** (/voice) sair em português, a chave `"language"` do Claude Code precisa estar em
+`"portuguese"` (o `scripts/ativar_ditado.py` faz isso). Vazia, o ditado entende inglês.

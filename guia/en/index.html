@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code by voice — speak to it and it replies out loud and runs your sessions</title>
+<meta name="description" content="Now you can talk to Claude Code. It replies out loud and sends the prompt to your sessions. The free kit includes ready-to-use prompts, /voice dictation, and safety rules.">
+<meta property="og:title" content="Claude Code by voice: talk to it and control your sessions">
+<meta property="og:description" content="The &quot;Talk to Claude&quot; button, /voice dictation, and 32 ready-to-use prompts in Portuguese. Free at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/claude-voz20/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/claude-voz20/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/claude-voz20/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/claude-voz20/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.vz [data-at]{opacity:.12;transform:translateY(4px);transition:opacity .45s,transform .45s}
+.vz [data-at].on{opacity:1;transform:none}
+.vz [data-at].cur{filter:drop-shadow(0 0 6px rgba(250,204,21,.45))}
+.vz-call,.vz-term,.vz-cel{display:flex;flex-direction:column;gap:10px;min-height:230px;justify-content:center}
+.vz-onda{display:flex;gap:4px;align-items:center;justify-content:center;height:46px}
+.vz-onda i{width:6px;border-radius:3px;background:var(--amb);height:30%;animation:vzOnda 1s ease-in-out infinite}
+.vz-onda i:nth-child(2n){animation-delay:.15s}.vz-onda i:nth-child(3n){animation-delay:.3s}.vz-onda i:nth-child(4n){animation-delay:.45s}
+@keyframes vzOnda{50%{height:100%}}
+.vz-fala,.vz-resp{margin:0;font:600 .92rem Inter,sans-serif;text-align:center}
+.vz-resp{color:var(--amb)}
+.vz-sess{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.vz-sess span{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:.45em .7em;font:600 .78rem Sora,sans-serif}
+.vz-tela{margin:0;text-align:center;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+.vz-term{background:#0c0c10;border-radius:12px;padding:14px;color:#e5e7eb;font-family:"JetBrains Mono",monospace}
+.vz-lin{margin:0;font-size:.9rem}.vz-lin b{color:#FACC15}
+.vz-tecla{margin:0;font-size:.85rem}.vz-tecla kbd{border:1px solid #555;border-bottom-width:3px;border-radius:6px;padding:.1em .6em;margin-right:6px;background:#1c1c22}
+.vz-nota{margin:0;font:600 .78rem Sora,sans-serif;color:#9ca3af}
+.vz-cel{max-width:300px;margin:0 auto;width:100%}
+.vz-b{margin:0;padding:.55em .8em;border-radius:14px;font-size:.88rem;max-width:85%}
+.vz-b.eu{align-self:flex-end;background:var(--amb);color:#1a1206}
+.vz-b.ia{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.vz-chip{margin:0;align-self:center;font:600 .74rem Sora,sans-serif;color:var(--mut);border:1px dashed var(--line);border-radius:20px;padding:.3em .8em}
+@media (prefers-reduced-motion:reduce){.vz-onda i{animation:none;height:70%}.vz [data-at]{transition:none}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎙️ Claude Code by voice</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections"><a href="#jeitos">3 ways to use voice</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
+  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Claude Code by voice</span> <span class="esp">Talk to Claude and /voice: the kit for talking to Claude Code</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Talk to Claude Code.</span> <span class="l">It answers out loud.</span> <span class="l">It runs your sessions.</span></span>
+</h1>
+<p class="lead">Voice chat has been in beta in the Claude Code desktop app and on the web since December 15, 2026. Click “Talk to Claude” and say what you want. It answers out loud and sends your prompt to one or more sessions at once. This free kit shows where each voice feature works and includes ready-to-use prompts in Portuguese.</p>
+</div>
+<figure class="f2"><img alt="Claude Code by voice banner showing someone talking to a laptop as three code windows light up" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copy the prompt and get started</a>
+<a class="btn ghost" href="#jeitos">See 3 ways to use voice</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The free kit includes ready-to-use prompts, safety rules, and two simple programs that run without installation.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Voice chat is in beta on Pro, Max, Ultra, and Team plans in the desktop app and on the web.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Checked against Anthropic’s official documentation on December 16, 2026. All 12 of 12 kit tests passed.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Person talking to a computer" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">In one sentence</p>
+<p class="frase"><strong>You want to talk to Claude Code like you’d talk to a person and hear the answer without stopping what you’re doing.</strong> This free kit gives you three things:</p>
+<ul class="tres-j">
+<li>a guide to three ways to use your voice: voice conversations (“Talk to Claude”), terminal dictation (/voice), and voice in regular chat;</li>
+<li>32 ready-to-say prompts in Portuguese for working across sessions, brainstorming, practicing for interviews, and learning a language;</li>
+<li>safety rules and two simple programs: one checks what your computer still needs, and the other turns on dictation.</li>
+</ul>
+<p class="mut">We checked everything against Anthropic’s official pages. Voice conversations are new and still in testing (beta). The button is rolling out to accounts over time.</p>
+<h2 style="margin-top:44px">What is Claude Code?</h2>
+<p class="sub">Claude Code is Anthropic’s AI that works with your files. It writes code, builds pages, and runs programs. It always asks permission before making changes. Each task you open in Claude Code is a session. Now you can talk to it instead of typing.</p>
+
+<p class="analogia"><b>Like in everyday life:</b> It’s the difference between texting the construction crew and calling the site supervisor. On a call, you can explain what you need and get an answer right away. The supervisor passes instructions to each worker while you keep walking through the house.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Who it is for</p>
+<h2>It’s for you if…</h2>
+<div class="publicos">
+<article class="pub"><img alt="A developer wearing a headset and speaking while three monitors display code" class="quem-img" height="507" loading="lazy" src="../assets/quem-dev.jpg" width="760"/>
+<h3>You juggle several tasks at once</h3>
+<p>You have a website, a script, and your tests open at the same time. You want to give instructions, make corrections, and ask how each task is going, all by voice and without switching windows.</p>
+<p class="usa">Use Talk to Claude and the prompts for working across sessions</p></article>
+<article class="pub"><img alt="A programmer holding down the space bar and speaking into a laptop" class="quem-img" height="507" loading="lazy" src="../assets/quem-terminal.jpg" width="760"/>
+<h3>You live in the terminal</h3>
+<p>You use Claude Code in the terminal and you’re tired of typing long prompts. The terminal supports dictation. Hold down a key, speak, and your words appear in the prompt.</p>
+<p class="usa">Use /voice and the program that turns on dictation</p></article>
+<article class="pub"><img alt="A young person wearing headphones and walking around the room while rehearsing out loud" class="quem-img" height="507" loading="lazy" src="../assets/quem-estudo.jpg" width="760"/>
+<h3>You want to practice out loud</h3>
+<p>You’re preparing for an interview, getting ready to present a project, or practicing another language. You want someone to ask questions, listen to your answers, and give you feedback out loud.</p>
+<p class="usa">Use the prompts for rehearsing and practicing a language</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="The kit’s six topics: speaking, listening, using multiple sessions, dictating in the terminal, approving on screen, and the free kit" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">How it works</p>
+<h2>A voice conversation with Claude Code in 4 steps</h2>
+<p class="sub">You speak and approve. Claude Code listens, responds, and does the work.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>You click Talk to Claude and speak</h3></header>
+<div class="quem"><span class="tag">You</span><p>In the desktop app or at claude.ai/code, open a session and click Talk to Claude in the prompt box. Speak the way you would to another person.</p></div>
+<p class="porque"><span>Why</span> Saying a long prompt is faster than typing it, and you can look at something else while you talk.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Claude answers out loud and passes along the prompt</h3></header>
+<div class="quem"><span class="tag ia">The AI</span><p>Claude answers out loud and sends the prompt to the session. In the desktop app, it can also see your other open sessions and send them messages.</p></div>
+<p class="porque"><span>Why</span> You can listen to the answer and keep doing what you were doing.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>You approve on screen</h3></header>
+<div class="quem"><span class="tag">You</span><p>When Claude needs permission to run a command, change a file, or follow a plan, it asks on screen and you click to approve.</p></div>
+<p class="porque"><span>Why</span> The official docs say you use the screen to grant permission, approve a plan, or pick an option. Claude can ask out loud, and your click gives it the go-ahead.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>You hang up and the work continues</h3></header>
+<div class="quem"><span class="tag">You</span><p>Click End call to hang up.</p></div>
+<div class="quem"><span class="tag ia">The AI</span><p>The sessions keep working, and the conversation moves to text.</p></div>
+<p class="porque"><span>Why</span> You can give your prompt by voice, then end the call while Claude keeps working.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">3 ways to use voice</p>
+<h2>When to talk, dictate, or use chat voice</h2>
+<p class="sub">These three features have similar names. Each animation shows one in action.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan vz" data-cena="5" data-ms="900"><div class="ctl"><span>Talk to Claude: one prompt, three sessions</span><button data-btn="" type="button">Pause</button></div>
+<div class="vz-call">
+<div class="vz-onda" data-at="1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="vz-fala" data-at="2">"Open three sessions: one for a website, one for a simple game, and one for a one-page document."</p>
+<div class="vz-sess"><span data-at="3">Session 1 · website</span><span data-at="3">Session 2 · game</span><span data-at="3">Session 3 · one-page document</span></div>
+<p class="vz-resp" data-at="4">🔊 "I opened all three. I’ll let you know when they’re done."</p>
+<p class="vz-tela" data-at="5">If Claude needs permission, you’ll see a request on the screen that you can click.</p>
+</div></div>
+<div class="jl-txt">
+<p class="num">Option 1</p>
+<h3>Talk to Claude (conversation)</h3>
+<p class="bom">Talk with Claude and give instructions to several sessions by voice.</p>
+<p>Use it in the desktop app or on the web (claude.ai/code). You speak, Claude answers out loud and sends the prompt to the session. You can interrupt Claude mid-sentence or say, "Only give me updates when I ask." You can choose the language, voice style, and speaking speed in Settings. It’s in beta on Pro, Max, Ultra, and Team plans.</p>
+<p class="analogia">Like in everyday life: you call the person running a construction site, and they pass your instructions along to the right people.</p>
+<ul class="chips"><li>desktop and web</li><li>answers out loud</li><li>multiple sessions</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan vz" data-cena="4" data-ms="900"><div class="ctl"><span>/voice: hold, speak, release</span><button data-btn="" type="button">Pause</button></div>
+<div class="vz-term">
+<p class="vz-lin" data-at="1"><b>&gt;</b> /voice</p>
+<p class="vz-tecla" data-at="2"><kbd>Spacebar</kbd> held down… 🎙️</p>
+<p class="vz-lin" data-at="3"><b>&gt;</b> write tests for the login and run all the tests</p>
+<p class="vz-nota" data-at="4">Your words become part of the prompt. Claude replies in writing.</p>
+</div></div>
+<div class="jl-txt">
+<p class="num">Option 2</p>
+<h3>/voice (terminal dictation)</h3>
+<p class="bom">Dictate long prompts in the terminal.</p>
+<p>In the terminal, Claude Code uses voice for dictation. Turn it on with /voice. Hold down the spacebar, speak, then let go. Your words appear as text in the prompt. According to the documentation, transcription uses zero messages and zero tokens. Tokens are units your plan uses to measure usage. You need to sign in with your claude.ai account and have a microphone connected to your computer.</p>
+<p class="analogia">Like in everyday life: it works like dictation on your phone’s keyboard, right inside Claude Code.</p>
+<ul class="chips"><li>terminal</li><li>speech to text</li><li>uses zero tokens</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan vz" data-cena="4" data-ms="900"><div class="ctl"><span>Chat voice: everyday conversations</span><button data-btn="" type="button">Pause</button></div>
+<div class="vz-cel">
+<p class="vz-b eu" data-at="1">"What’s another word for 'due date'?"</p>
+<p class="vz-b ia" data-at="2">🔊 "Deadline. Want to try it in a sentence?"</p>
+<p class="vz-b eu" data-at="3">"The deadline is on Friday."</p>
+<p class="vz-chip" data-at="4">Mobile, desktop, and web · counts toward plan limits</p>
+</div></div>
+<div class="jl-txt">
+<p class="num">Option 3</p>
+<h3>Chat voice (regular Claude chat)</h3>
+<p class="bom">Talk about anything, even on your phone.</p>
+<p>Claude’s original chat voice feature is available on every plan and works on mobile, desktop, and web. Use it to brainstorm, study, or practice a language. It can’t control Claude Code sessions. According to the help page, Claude saves only the text of the conversation by default. Chat voice counts toward your plan limits.</p>
+<p class="analogia">Like in everyday life: it’s like calling a friend who knows a lot while you’re away from the construction site.</p>
+<ul class="chips"><li>works on mobile</li><li>all plans</li><li>everyday conversations</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Talk to Claude</th><th>/voice</th><th>Chat voice</th></tr></thead>
+<tbody>
+<tr><th>Where it works</th><td>Claude Code in the desktop app and on the web</td><td>Claude Code in the terminal</td><td>Claude chat on mobile, desktop, and web</td></tr>
+<tr><th>Does Claude answer out loud?</th><td>yes</td><td>no, it replies in writing</td><td>yes</td></tr>
+<tr><th>Can it control sessions?</th><td>yes, including multiple sessions</td><td>only the open session</td><td>no</td></tr>
+<tr><th>Plans</th><td>Pro, Max, Ultra, and Team (beta)</td><td>claude.ai account</td><td>all plans</td></tr>
+<tr><th>Cost</th><td>no separate price listed</td><td>uses zero tokens</td><td>counts toward plan limits</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Important questions</p>
+<h2>Two questions before you start talking</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>Can voice mode approve things on its own?</h3>
+<p class="sub">No. According to the official documentation, permission requests, plan approvals, and multiple-choice questions still appear on screen. Saying "go ahead and delete it" won't delete anything. A prompt appears, and you click to decide.</p>
+<div class="duas">
+<div class="bloco">
+<h3>What you can do by voice</h3>
+<ul class="lista sim">
+<li><div><strong>Open sessions and send prompts</strong><span>You can send prompts to several sessions at once.</span></div></li>
+<li><div><strong>Get progress updates</strong><span>Voice mode reads what each session has done and sums it up for you.</span></div></li>
+<li><div><strong>Change course as you go</strong><span>"Change the color," "stop this session," or "be quiet."</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What still takes a click</h3>
+<ul class="lista">
+<li><div><strong>Permissions</strong><span>Allow a command to run or a file to be changed.</span></div></li>
+<li><div><strong>Plans</strong><span>Approve a plan before Claude Code starts work.</span></div></li>
+<li><div><strong>Multiple-choice questions</strong><span>Pick one of the options on screen.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> You can call your bank manager and ask them to make a payment, but you still have to enter your password yourself.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Does it work everywhere?</h3>
+<p class="sub">No. You can have a voice conversation in the desktop app or in your browser. The terminal supports dictation only. The official page doesn't mention voice conversations for Claude Code on phones.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Where it works</h3>
+<ul class="lista sim">
+<li><div><strong>Code tab in the Claude desktop app</strong><span>Use sessions on your computer or in the cloud.</span></div></li>
+<li><div><strong>claude.ai/code in your browser</strong><span>Use the same "Talk to Claude" button.</span></div></li>
+<li><div><strong>Dictation in the terminal</strong><span>Use /voice, sign in to claude.ai, and use your computer's microphone.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Unsupported or undocumented</h3>
+<ul class="lista">
+<li><div><strong>Voice conversations in the terminal</strong><span>Replies still appear as text.</span></div></li>
+<li><div><strong>Dictation over a remote connection (SSH) or with an API key</strong><span>Dictation requires your computer's microphone and a claude.ai account.</span></div></li>
+<li><div><strong>Claude Code voice conversations on phones</strong><span>The official page doesn't mention them.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> Your bank has branches, an app, and ATMs. Each can do different things. Knowing which one you need can save you a wait in line.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Before you start</p>
+<h2>What you need and what the kit doesn’t promise</h2>
+<p class="sub"><strong>Just want to read?</strong> You can open the ready-to-use prompts and rules right in your browser from the kit’s repository.</p>
+<div class="duas">
+<div class="bloco">
+<h3>What you need</h3>
+<ul class="lista sim">
+<li><div><strong>A paid Claude plan for voice conversations.</strong><span>Pro, Max, Ultra, or Team, according to the official page as of December 15, 2026. See the <a href="https://claude.com/pricing" target="_blank" rel="noopener">pricing page</a> (in English) for prices in your country.</span></div></li>
+<li><div><strong>The Claude desktop app or a browser.</strong><span>Start a voice conversation in the app’s “Code” tab or at claude.ai/code. You’ll need a microphone.</span></div></li>
+<li><div><strong>Claude Code installed for dictation in the terminal.</strong><span>Sign in with your claude.ai account. On Linux, you’ll also need SoX to record audio. Tested on Linux with Claude Code 2.1.348 on December 16, 2026.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What the kit doesn’t promise</h3>
+<ul class="lista">
+<li><div><strong>That you’ll already see the button.</strong><span>The docs say “if you see the button” because it’s rolling out gradually.</span></div></li>
+<li><div><strong>Voice control for your computer.</strong><span>You can use your voice to open a browser and click things, but it’s slow. Voice works best for making requests and having conversations.</span></div></li>
+<li><div><strong>Details Anthropic hasn’t published yet.</strong><span>The docs don’t list usage limits or supported languages for voice conversations in Claude Code. The kit will be updated when those details come out.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">In practice</p>
+<h2>To get started, paste this prompt into Claude Code</h2>
+<ol class="tres">
+<li><p>Open Claude Code in a folder of your own. You can use the app, the browser, or the terminal.</p></li>
+<li><p>Paste the prompt. Claude Code checks your computer and explains in plain language which voice option you can already use.</p></li>
+<li><p>Say yes if you want to turn on dictation. Then click Talk to Claude and say the first ready-to-use prompt on the list.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>This text is for the AI. Just copy it.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+</div>
+<pre id="pedidoTxt">Read the https://github.com/inematds/claude-voz20 repository, including the README and the kit and scripts folders. Explain in plain language the three voice options in Claude Code (Talk to Claude, /voice, and voice in chat) and tell me which one I can use. Wait for my approval before installing or changing anything. Once I approve, download the kit to a folder of my own, run the tests and scripts/checar_voz.py, and tell me what my computer still needs. If I want dictation in the terminal, run scripts/ativar_ditado.py with --simular first. Show me what would change and wait for my approval before saving the changes. Finally, pick 5 prompts from kit/pedidos-falados.md that fit what I do and show me how to say the first one.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Just want to read without installing anything?</h3><p class="mut">Open the <a href="https://github.com/inematds/claude-voz20/blob/main/kit/pedidos-falados.md" target="_blank" rel="noopener">spoken prompts</a>, the <a href="https://github.com/inematds/claude-voz20/blob/main/kit/qual-voz-usar.md" target="_blank" rel="noopener">guide to voice options</a>, and the <a href="https://github.com/inematds/claude-voz20/blob/main/kit/seguranca.md" target="_blank" rel="noopener">safety rules</a> in your browser (in Portuguese).</p></div>
+<div class="bloco"><h3>Where can you download it?</h3><p class="mut">The kit contains text files and two Python programs. There's no installer. Find the repository at <a href="https://github.com/inematds/claude-voz20" target="_blank" rel="noopener">github.com/inematds/claude-voz20</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">You'll find the commands and files in the <a href="https://github.com/inematds/claude-voz20/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/claude-voz20/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<!-- VIDEO: explicavideo claude-voz20 -->
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Measured</p>
+<h2>Verified against official sources and tests</h2>
+<div class="numeros">
+<div class="numero"><b>December 15, 2026</b><span>is when the official announcement, "Voice conversations in Claude Code," introduced the beta on desktop and the web.</span></div>
+<div class="numero"><b>4 plans</b><span>include voice conversations, according to the same announcement: Pro, Max, Ultra, and Team.</span></div>
+<div class="numero"><b>0 tokens</b><span>are used by /voice dictation. The documentation says transcription doesn’t count toward your plan’s usage.</span></div>
+<div class="numero"><b>12 out of 12</b><span>automated kit tests passed on December 16, 2026. They covered turning dictation on and off, simulating dictation, handling a broken file, and running the checker with and without SoX, over SSH, with Bedrock, and with an API key.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Sources (in English): <a href="https://claude.com/changelog/voice-conversations-in-claude-code" target="_blank" rel="noopener">December 15, 2026 announcement</a>, <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener">Claude Code desktop</a>, <a href="https://code.claude.com/docs/en/voice-dictation" target="_blank" rel="noopener">voice dictation</a>, and <a href="https://support.claude.com/en/articles/11101966-use-voice-mode" target="_blank" rel="noopener">voice in chat</a>. The tests are in the kit’s tests folder.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Questions</p>
+<h2>Questions before you get started</h2>
+<div class="faq">
+<details><summary>Do I need to know how to code?</summary><p>You can start a conversation by clicking “Talk to Claude” and speaking. The ready-made prompts work for any task in Claude Code, including tasks that don’t involve coding. The prompt above asks the AI to check your setup and turn on the remaining features for you.</p></details>
+<details><summary>I don’t see the “Talk to Claude” button. What now?</summary><p>It’s rolling out gradually and is only available on Pro, Max, Ultra, and Team plans. Update the desktop app and check the “Code” tab or visit claude.ai/code. In the meantime, you can already use /voice dictation in the terminal.</p></details>
+<details><summary>Does it cost anything?</summary><p>The kit is free and open. Voice conversations are included with your Claude plan. Anthropic hasn’t published a separate limit for them. According to the documentation, terminal dictation uses no messages or tokens.</p></details>
+<details><summary>Does it speak Portuguese?</summary><p>You can choose your spoken language in the voice settings. The help page for voice in chat says languages other than English are in beta. The Claude Code documentation doesn’t yet list which languages are available for voice conversations.</p></details>
+<details><summary>Is my audio saved?</summary><p>By default, voice in chat deletes the audio and keeps only the text in your chat history. Terminal dictation sends your audio to Anthropic to turn it into text. The documentation doesn’t yet say what happens to audio from voice conversations in Claude Code. Keep passwords and customer information out of anything you say aloud.</p></details>
+<details><summary>Can I use it with Codex?</summary><p>This kit is designed for Claude Code. You can use the spoken prompts as scripts for any assistant that accepts voice input.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>What task would you stop typing out if you could just talk to Claude Code?</h2>
+<p>The Claude Code voice kit is free to use online at inema.club.</p>
+<div class="cta"><a class="btn" href="#comecar">Copy the prompt</a></div>
+<p class="tresv"><a href="https://github.com/inematds/claude-voz20/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build from scratch (playbook)</a><a href="https://github.com/inematds/claude-voz20/blob/main/README.en.md" target="_blank" rel="noopener">Technical setup (README)</a><a href="https://github.com/inematds/claude-voz20" target="_blank" rel="noopener">The kit on GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Claude Code by voice · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/claude-voz20" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "avisoCopiado": "Prompt copied.", "selecione": "Select the text and copy", "pausar": "Pause", "repetir": "Replay"};
+(function(){
+  var K='claude-voz20-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

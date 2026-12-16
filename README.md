@@ -1,0 +1,68 @@
+# Claude Code por voz — kit grátis do INEMA
+
+[![Claude Code por voz](guia/assets/banner.jpg)](https://inematds.github.io/claude-voz20/guia/)
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
+## O que é
+
+Desde 15/12/2026 dá para **conversar por voz com o Claude Code**: você fala, ele responde em voz alta e passa o
+pedido para a sessão. Está em beta no app desktop e na web (claude.ai/code), nos planos Pro, Max, Ultra e Team.
+No terminal não há conversa, mas há **ditado** com o comando `/voice`, que não gasta mensagens nem tokens.
+
+Este kit grátis, para quem usa o Claude Code, mostra onde cada voz funciona, traz 32 pedidos falados prontos em
+português, as regras de segurança e dois programas simples em Python: um confere o que falta no seu computador e
+outro liga o ditado. Precisa só de Python 3; a conversa por voz exige um plano pago do Claude.
+
+## 📖 Guia de uso
+
+Guia completo (landing + passo a passo): **https://inematds.github.io/claude-voz20/guia/**
+
+Para começar, cole na sua IA o pedido da seção "Na prática" do guia.
+
+---
+
+## Instalação técnica
+
+### O que tem aqui
+
+| Arquivo | Para quê |
+|---|---|
+| [`kit/qual-voz-usar.md`](kit/qual-voz-usar.md) | Talk to Claude × `/voice` × voz do chat: onde, planos, custo, requisitos |
+| [`kit/pedidos-falados.md`](kit/pedidos-falados.md) | 32 pedidos prontos em português: várias sessões, brainstorm, ensaio, idioma |
+| [`kit/seguranca.md`](kit/seguranca.md) | O que a voz faz e o que continua na tela (permissões) |
+| [`scripts/checar_voz.py`](scripts/checar_voz.py) | Confere o que falta: Claude Code, login, SSH, SoX, ditado ligado |
+| [`scripts/ativar_ditado.py`](scripts/ativar_ditado.py) | Liga o `/voice` no `settings.json` com backup (modo hold ou tap) |
+
+### Começo rápido
+
+```bash
+git clone https://github.com/inematds/claude-voz20 && cd claude-voz20
+python3 scripts/checar_voz.py            # o que falta nesta máquina
+python3 scripts/ativar_ditado.py --simular   # mostra o que mudaria
+python3 scripts/ativar_ditado.py         # liga o ditado (segurar Espaço para falar)
+```
+
+Sem instalar nada: só Python 3. No Linux, o ditado grava pelo **SoX** (`sudo apt install sox`).
+Para a conversa por voz: abra o Claude Code no app desktop ou em claude.ai/code e clique em **Talk to Claude**.
+
+## O processo, do início ao fim
+
+| # | Passo | Comando | Quem |
+|---|---|---|---|
+| 1 | Ver se a máquina está pronta | `python3 scripts/checar_voz.py` | ⚙️ script |
+| 2 | Ligar o ditado no terminal | `python3 scripts/ativar_ditado.py [--modo tap]` | ⚙️ script |
+| 3 | Conferir dentro do Claude Code | `/voice` no prompt | 🧠 você |
+| 4 | Conversar por voz | botão **Talk to Claude** (desktop/web) | 🧠 você |
+| 5 | Usar os pedidos prontos | `kit/pedidos-falados.md` | 🧠 você |
+| 6 | Aprovar permissões na tela | clique, nunca por voz | 🧠 você |
+| 7 | Rodar os testes do kit | `python3 -m unittest discover -s tests -v` | ⚙️ script |
+
+## Fontes oficiais
+
+- https://claude.com/changelog/voice-conversations-in-claude-code
+- https://code.claude.com/docs/en/desktop
+- https://code.claude.com/docs/en/voice-dictation
+- https://support.claude.com/en/articles/11101966-use-voice-mode
+
+Mais conteúdo grátis em https://inema.club · Licença MIT.

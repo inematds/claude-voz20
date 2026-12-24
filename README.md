@@ -20,6 +20,23 @@ Guia completo (landing + passo a passo): **https://inematds.github.io/claude-voz
 
 Para começar, cole na sua IA o pedido da seção "Na prática" do guia.
 
+## O que vem no kit
+
+Este kit serve para você pedir as coisas ao Claude Code falando, saber qual voz usar em cada lugar e ligar o ditado em português no terminal. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Mapa das três vozes](kit/qual-voz-usar.md)**: compara a conversa, o ditado no terminal e a voz do chat: onde funciona, como liga, planos e custo.
+- **[32 pedidos falados prontos](kit/pedidos-falados.md)**: traz frases em português para comandar sessões, ter ideias, ensaiar entrevista e treinar idioma.
+- **[Regras de segurança da voz](kit/seguranca.md)**: mostra o que a voz faz, o que você ainda aprova com clique na tela e sete cuidados práticos.
+- **[Programa que confere o computador](scripts/checar_voz.py)**: mostra o que falta ou merece atenção para usar o ditado, como instalação e idioma, sem mudar nada.
+- **[Programa que liga o ditado](scripts/ativar_ditado.py)**: liga ou desliga o ditado e põe o português se não houver idioma, com cópia da configuração anterior.
+
+**O que vem junto**
+
+- **[Playbook para montar o seu](PLAYBOOK.md)**: ensina a refazer o kit do zero, com as fontes oficiais, o pedido pronto para a IA e os testes.
+- **[16 testes automáticos](tests/test_kit.py)**: confere se os dois programas agem como esperado e se há cinco seções e pelo menos 30 pedidos falados.
+
 ---
 
 ## Instalação técnica

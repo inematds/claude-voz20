@@ -16,6 +16,23 @@ Full guide (landing page and step-by-step instructions) at **https://inematds.gi
 
 To get started, paste the prompt from the guide’s “In Practice” section into your AI assistant.
 
+## What’s in the kit
+
+This kit helps you give Claude Code prompts by voice, choose the right way to use voice in each situation, and turn on Portuguese dictation in the terminal. Here’s what you get:
+
+**Main components**
+
+- **[Three ways to use voice (in Portuguese)](kit/qual-voz-usar.md)**: compares live conversation, terminal dictation, and voice in regular chat, covering where each works, how to get started, which plans include it, and what it costs.
+- **[32 ready-to-use voice prompts](kit/pedidos-falados.md)**: gives you prompts in Portuguese for directing sessions, brainstorming, practicing for interviews, and learning a language.
+- **[Voice safety rules (in Portuguese)](kit/seguranca.md)**: explains what voice can do, which actions you still approve on screen, and seven practical precautions.
+- **[Program that checks your computer](scripts/checar_voz.py)**: checks whether anything is missing or needs attention before you use dictation, including installation and language settings, without making changes.
+- **[Program that turns on dictation](scripts/ativar_ditado.py)**: turns dictation on or off, sets the language to Portuguese if none is set, and backs up your previous settings.
+
+**What else is included**
+
+- **[Playbook for building your own kit (in Portuguese)](PLAYBOOK.md)**: shows you how to rebuild the kit from scratch using the official sources, a ready-to-use prompt for the AI, and the tests.
+- **[16 automated tests](tests/test_kit.py)**: checks that both programs work as expected and that the kit includes five sections and at least 30 voice prompts.
+
 ---
 
 ## Technical setup

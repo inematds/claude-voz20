@@ -23,6 +23,23 @@ Guía completa con página de presentación e instrucciones paso a paso
 
 Para empezar, pega en tu IA la petición de la sección «En la práctica» de la guía.
 
+## Qué incluye el kit
+
+Este kit te ayuda a pedirle cosas a Claude Code por voz, saber qué opción de voz usar en cada caso y activar el dictado en portugués en la terminal. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Guía de las tres formas de usar la voz (en portugués)](kit/qual-voz-usar.md)**: compara la conversación por voz, el dictado en la terminal y la voz del chat habitual: dónde funciona cada opción, cómo se activa, en qué planes está disponible y cuánto cuesta.
+- **[32 instrucciones listas para decir](kit/pedidos-falados.md)**: incluye frases en portugués para dar instrucciones a tus sesiones, generar ideas, ensayar entrevistas y practicar idiomas.
+- **[Reglas de seguridad al usar la voz (en portugués)](kit/seguranca.md)**: explica qué puedes hacer por voz y qué sigues aprobando con un clic en pantalla, y ofrece siete consejos prácticos de seguridad.
+- **[Programa que revisa tu computadora](scripts/checar_voz.py)**: revisa sin hacer cambios qué te falta o qué debes revisar para usar el dictado, como la instalación y la configuración del idioma.
+- **[Programa que activa el dictado](scripts/ativar_ditado.py)**: activa o desactiva el dictado, configura el portugués si no hay ningún idioma elegido y guarda una copia de la configuración anterior.
+
+**Qué más incluye**
+
+- **[Guía paso a paso para crear tu propio kit (en portugués)](PLAYBOOK.md)**: te enseña a crear el kit desde cero, con las fuentes oficiales, la instrucción lista para darle a la IA y las pruebas.
+- **[16 pruebas automáticas](tests/test_kit.py)**: comprueba que los dos programas funcionen como se espera y que el kit tenga cinco secciones y al menos 30 instrucciones listas para decir.
+
 ---
 
 ## Instalación técnica

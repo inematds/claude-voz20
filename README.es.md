@@ -23,6 +23,14 @@ Guía completa con página de presentación e instrucciones paso a paso
 
 Para empezar, pega en tu IA la petición de la sección «En la práctica» de la guía.
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos. Para conversar por voz, necesitas un plan de pago de Claude (Pro, Max, Ultra o Team): consulta el precio en el sitio oficial. El kit no usa clave de API con cobro por uso. El dictado en la terminal no gasta mensajes ni tokens.
+
+- **🧠 IA:** Claude responde y hace lo que le pediste por voz o por texto. Ese trabajo usa tu plan. Anthropic no informa un límite aparte para la conversación por voz.
+- **⚙️ Programa, sin IA:** Dos programas en Python se ejecutan en tu computadora: uno revisa qué falta y el otro activa el dictado en portugués. No gastan IA.
+- **🔌 Servicio externo:** El kit no pide clave de API. En el dictado, el audio va a Anthropic para convertirse en texto, sin gastar mensajes ni tokens. Requiere iniciar sesión en claude.ai.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a pedirle cosas a Claude Code por voz, saber qué opción de voz usar en cada caso y activar el dictado en portugués en la terminal. Para eso, recibes lo siguiente:

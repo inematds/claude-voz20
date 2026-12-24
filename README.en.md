@@ -16,6 +16,14 @@ Full guide (landing page and step-by-step instructions) at **https://inematds.gi
 
 To get started, paste the prompt from the guide’s “In Practice” section into your AI assistant.
 
+## How much it costs
+
+The guide and the kit are free. For voice conversations, you need a paid Claude plan (Pro, Max, Ultra, or Team): check the price on the official site. The kit doesn't use a pay-as-you-go API key. Dictation in the terminal doesn't use messages or tokens.
+
+- **🧠 AI:** Claude replies and does what you asked by voice or text. This work uses your plan. Anthropic doesn't list a separate limit for voice conversations.
+- **⚙️ Software, no AI:** Two Python programs run on your computer: one checks what's missing, and the other turns on dictation in Portuguese. They don't use AI.
+- **🔌 External service:** The kit doesn't ask for an API key. With dictation, the audio goes to Anthropic to be turned into text, without using messages or tokens. It requires signing in to claude.ai.
+
 ## What’s in the kit
 
 This kit helps you give Claude Code prompts by voice, choose the right way to use voice in each situation, and turn on Portuguese dictation in the terminal. Here’s what you get:

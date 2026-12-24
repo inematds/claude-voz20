@@ -535,6 +535,27 @@
 </div>
 </div></section>
 
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">Cuánto cuesta</p>
+<h2>Qué es gratis y qué gasta IA</h2>
+<p class="sub">La guía y el kit son gratuitos. Para conversar por voz, necesitas un plan de pago de Claude (Pro, Max, Ultra o Team): consulta el precio en el sitio oficial. El kit no usa clave de API con cobro por uso. El dictado en la terminal no gasta mensajes ni tokens.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Claude responde y hace lo que le pediste por voz o por texto. Ese trabajo usa tu plan. Anthropic no informa un límite aparte para la conversación por voz.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sin IA</h3><p>Dos programas en Python se ejecutan en tu computadora: uno revisa qué falta y el otro activa el dictado en portugués. No gastan IA.</p></div>
+<div class="cu-c"><h3>🔌 Servicio externo</h3><p>El kit no pide clave de API. En el dictado, el audio va a Anthropic para convertirse en texto, sin gastar mensajes ni tokens. Requiere iniciar sesión en claude.ai.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quién lo hace</th><th>Qué gasta</th><th>Dónde se cambia el modelo</th></tr>
+<tr><td data-l="Etapa">Pegar la instrucción de la guía para que la IA revise la computadora y explique qué voz usar</td><td data-l="Quién lo hace">🧠 Claude Code</td><td data-l="Qué gasta">límite de tu plan</td><td data-l="Dónde se cambia el modelo">el modelo de la sesión abierta</td></tr>
+<tr><td data-l="Etapa">Revisar qué falta para usar el dictado</td><td data-l="Quién lo hace">⚙️ programa checar_voz.py</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Activar el dictado y configurar el idioma en portugués</td><td data-l="Quién lo hace">⚙️ programa ativar_ditado.py</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Dictar en la terminal con /voice: lo que dices se convierte en texto en la instrucción</td><td data-l="Quién lo hace">🔌 transcripción de Anthropic</td><td data-l="Qué gasta">no gasta mensajes ni tokens</td><td data-l="Dónde se cambia el modelo">no usa el modelo elegido en el kit</td></tr>
+<tr><td data-l="Etapa">Conversar con el botón Talk to Claude y usar las instrucciones listas para decir</td><td data-l="Quién lo hace">🧠 Claude Code en la aplicación de escritorio o en la web</td><td data-l="Qué gasta">límite de tu plan</td><td data-l="Dónde se cambia el modelo">el modelo de la sesión abierta</td></tr>
+<tr><td data-l="Etapa">Leer y aprobar los permisos en la pantalla</td><td data-l="Quién lo hace">🙋 tú</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+</table></div>
+<p class="cu-n">El dictado en sí no gasta tokens, pero la instrucción que se envía a Claude después usa el plan normalmente. Pedir trabajo a varias sesiones suele gastar más.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Antes de empezar</p>
 <h2>Qué necesitas y qué no promete el kit</h2>

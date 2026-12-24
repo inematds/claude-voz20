@@ -534,6 +534,27 @@
 </div>
 </div></section>
 
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">Quanto custa</p>
+<h2>O que é grátis e o que gasta IA</h2>
+<p class="sub">O guia e o kit são gratuitos. Para conversar por voz, você precisa de um plano pago do Claude (Pro, Max, Ultra ou Team): confira o preço no site oficial. O kit não usa chave de API com cobrança por uso. O ditado no terminal não gasta mensagens nem tokens.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>O Claude responde e faz o que você pediu por voz ou texto. Esse trabalho usa o seu plano. A Anthropic não informa um limite à parte para a conversa por voz.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sem IA</h3><p>Dois programas em Python rodam no seu computador: um confere o que falta e o outro liga o ditado em português. Não gastam IA.</p></div>
+<div class="cu-c"><h3>🔌 Serviço externo</h3><p>O kit não pede chave de API. No ditado, o áudio vai para a Anthropic virar texto, sem gastar mensagens nem tokens. Exige login no claude.ai.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td data-l="Etapa">Colar o pedido do guia para a IA conferir o computador e explicar qual voz usar</td><td data-l="Quem faz">🧠 Claude Code</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Conferir o que falta para usar o ditado</td><td data-l="Quem faz">⚙️ programa checar_voz.py</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Ligar o ditado e pôr o idioma em português</td><td data-l="Quem faz">⚙️ programa ativar_ditado.py</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Ditar no terminal com /voice: a fala vira texto no pedido</td><td data-l="Quem faz">🔌 transcrição da Anthropic</td><td data-l="O que gasta">não gasta mensagens nem tokens</td><td data-l="Onde se troca o modelo">não usa modelo escolhido no kit</td></tr>
+<tr><td data-l="Etapa">Conversar pelo botão Talk to Claude e usar os pedidos falados prontos</td><td data-l="Quem faz">🧠 Claude Code no app desktop ou na web</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Ler e aprovar as permissões na tela</td><td data-l="Quem faz">🙋 você</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+</table></div>
+<p class="cu-n">O ditado em si não gasta tokens, mas o pedido enviado ao Claude depois dele usa o plano normalmente. Pedir trabalho a várias sessões tende a gastar mais.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Antes de começar</p>
 <h2>O que você precisa ter, e o que o kit não promete</h2>

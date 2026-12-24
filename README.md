@@ -20,6 +20,14 @@ Guia completo (landing + passo a passo): **https://inematds.github.io/claude-voz
 
 Para começar, cole na sua IA o pedido da seção "Na prática" do guia.
 
+## Quanto custa
+
+O guia e o kit são gratuitos. Para conversar por voz, você precisa de um plano pago do Claude (Pro, Max, Ultra ou Team): confira o preço no site oficial. O kit não usa chave de API com cobrança por uso. O ditado no terminal não gasta mensagens nem tokens.
+
+- **🧠 IA:** O Claude responde e faz o que você pediu por voz ou texto. Esse trabalho usa o seu plano. A Anthropic não informa um limite à parte para a conversa por voz.
+- **⚙️ Programa, sem IA:** Dois programas em Python rodam no seu computador: um confere o que falta e o outro liga o ditado em português. Não gastam IA.
+- **🔌 Serviço externo:** O kit não pede chave de API. No ditado, o áudio vai para a Anthropic virar texto, sem gastar mensagens nem tokens. Exige login no claude.ai.
+
 ## O que vem no kit
 
 Este kit serve para você pedir as coisas ao Claude Code falando, saber qual voz usar em cada lugar e ligar o ditado em português no terminal. Para isso, você recebe:
